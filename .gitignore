@@ -4,3 +4,4 @@ target/
 *.iml
 .mvn/
 .DS_Store
+/.mysql-local.yml

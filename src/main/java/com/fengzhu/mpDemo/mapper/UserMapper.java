@@ -11,5 +11,5 @@ import java.util.List;
 public interface UserMapper extends BaseMapper<User> {
 
     @Select("select * from user where age > 10 and age != 100 or name like 'abc'")
-    List<User> selectRaw();
+    List<User> selectaaa();
 }

@@ -27,24 +27,24 @@ class MpDemoApplicationTests {
     @Test
     void testInsert() {
         User user = User.builder()
-                .name("fengzhu")
-                .age(18)
-                .email("abc@a.com")
+                .name("yyy")
+                .age(35)
+                .email("333@163.com")
                 .build();
         userMapper.insert(user);
     }
 
     @Test
     void testSelect() {
-        User user = userMapper.selectById(24L);
+        User user = userMapper.selectById(1L);
         System.out.println(user.getName());
     }
 
     @Test
     void testUpdate() {
         User user = User.builder()
-                .id(27L)
-                .email("fasfas@a.com").build();
+                .id(7L)
+                .email("222@gmail.com").build();
 
         int count = userMapper.updateById(user);
         System.out.println("update success:" + count);
@@ -52,7 +52,7 @@ class MpDemoApplicationTests {
 
     @Test
     void testDelete() {
-        userMapper.deleteById(24L);
+        userMapper.deleteById(8L);
     }
 
     @Test
@@ -61,7 +61,7 @@ class MpDemoApplicationTests {
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
 
         Map<String, Object> map = new HashMap<>();
-        map.put("name", "abc");
+        map.put("name", "hhh");
         map.put("email", null);
         queryWrapper.allEq(map, false);
         List<User> userList = userMapper.selectList(queryWrapper);
@@ -72,7 +72,7 @@ class MpDemoApplicationTests {
     @Test
     void testLambdaQueryWrapper() {
         LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.likeRight(User::getName, "a%");
+        lambdaQueryWrapper.likeRight(User::getName, "p");
         lambdaQueryWrapper.between(User::getAge, 10, 20);
 
         List<User> userList = userMapper.selectList(lambdaQueryWrapper);
@@ -83,15 +83,16 @@ class MpDemoApplicationTests {
     void testUpdateWrapper() {
         UpdateWrapper<User> updateWrapper = new UpdateWrapper<>();
         updateWrapper.ge("age", 10);
-        User user = User.builder().name("123").build();
+        updateWrapper.set("name", "321");
+//        User user = User.builder().name("123").build();
 
-        userMapper.update(user, updateWrapper);
+        userMapper.update(updateWrapper);
 
     }
 
     @Test
     void testRawSql() {
-        List<User> userList = userMapper.selectRaw();
+        List<User> userList = userMapper.selectaaa();
         System.out.println(userList.size());
     }
 
